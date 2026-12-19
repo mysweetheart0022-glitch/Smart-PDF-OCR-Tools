@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.usman.smartpdfocr'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.usman.smartpdfocr"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+
+        // Sirf 64-bit mobile phones ke liye (No emulator / 32-bit bloat)
+        ndk {
+            abiFilters "arm64-v8a"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+
+    // Offline PDF Engine (PDF to Text, Page Range, Replace Page)
+    implementation 'com.tom-roush:pdfbox-android:2.0.27.0'
+
+    // Lightweight Unbundled Offline OCR (Google Play Services manages the model - saves ~20MB)
+    implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.1'
+
+    // Google AdMob SDK
+    implementation 'com.google.android.gms:play-services-ads:23.5.0'
+}
